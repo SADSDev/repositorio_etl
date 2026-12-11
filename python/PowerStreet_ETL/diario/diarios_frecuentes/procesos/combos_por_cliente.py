@@ -102,8 +102,11 @@ async def combos_por_cliente_descarga(new_page,fecha_hoy):
         
         #revisar si archivo esta vacio si es asi, terminar proceso
         if df_i.empty:
-            print("Sin combos registradas en este archivo. Proceso terminado.")
-            return        
+            print(
+                f"Agencia {agencia}: sin combos registradas. "
+                "Continuando con la siguiente agencia."
+            )
+            continue        
         
         #Transformación del df_i
         #agregar columna Fecha
